@@ -1,32 +1,26 @@
-# 扩散模型中的对称性破缺
+# 实验结果与复现方法
 
-本作业用 CIFAR-10 生图复现一项已发表结果，再用一维对称三点分布研究原点失稳后能否恢复局部稳定。两项实验使用不同的可观测量，前者比较图像质量，后者直接测量势能和固定点的稳定性。
+## CIFAR-10 图像生成
 
-| 作业内容 | VS Code 中打开的 Notebook | 本机内核 |
-|---|---|---|
-| 附录表 4，CIFAR-10 普通初始化与 GLS | [cifar10_ddim10_s500.ipynb](cifar10_ddim10_s500.ipynb) | CIFAR-10 DDIM (GPU) |
-| 对称三点模型的失稳与局部稳定性恢复 | [three_point_stability.ipynb](three_point_stability.ipynb) | 论文复现 (Python 3.10) |
+Raya 和 Ambrogioni 提出高斯晚初始化（Gaussian late start，GLS），用带噪训练图像的均值和协方差初始化反向扩散。本实验复现附录表 4 中起点同为 500 的两组结果。两组共享预训练权重、基础噪声与 10 步 DDIM 更新，各生成 50,000 张图像。Fréchet Inception Distance（FID）越低，生成图像与参照图像的特征分布越接近。
 
-## 在这台电脑上操作
+| 初始化方式 | 论文 FID | 复现 FID |
+|---|---:|---:|
+| 标准高斯 | 17.98 | 17.8862 |
+| GLS | 15.98 | 16.2674 |
 
-在原来的 VS Code 仓库窗口中展开 `coursework`，点击相应 Notebook。两个内核已经注册。文件路径相对于 Git 仓库定位。新的运行结果写入**仓库同级**的 `复现结果` 文件夹，两项实验的本次结果和生图模型权重已归档在项目的 `results` 目录。
+在这次固定种子的对照中，GLS 将 FID 降低了 **1.6189**，论文报告的降幅为 **2.00**。下列实验记录包含配对样本图、权重来源和完整精度的评估结果。[实验记录](../results/ddpm_cifar10/ddim10_s500/NOTES.md) · [采样与评估 Notebook](cifar10_ddim10_s500.ipynb) · [论文附录表 4](https://proceedings.neurips.cc/paper_files/paper/2023/file/d0da30e312b75a3fffd9e9191f8bc1b0-Supplemental-Conference.pdf#page=17)
 
-1. **查看已归档的生图结果。** 打开[本次图像实验笔记](../results/ddpm_cifar10/ddim10_s500/NOTES.md)即可查看真实 FID、两组预览和作者权重的来源。生图 Notebook 第 6 节也保存了这次的输出。在该节按 **Shift+Enter** 可以重读结果，本机工作目录有正式 JSON 时优先读取该文件，新的 clone 则读取项目归档。
-2. **启动新现象实验。** 打开三点 Notebook，右上角选 **论文复现 (Python 3.10)**，点 **Run All**。先看论文两点模型的临界值自检，再查看三组曲率变号的位置和三点模型晚期的局部极小点。
-3. **查看两项作业的实测结果。** CIFAR-10 普通初始化和 GLS 的 FID 分别为 17.8862 和 16.2674。三点模型的原点先在 θ≈0.808876 时失稳，再在 θ≈0.885393 时恢复局部稳定。实验笔记包含势能图、同方差对照和原始数据。[图像复现记录](../results/ddpm_cifar10/ddim10_s500/NOTES.md) · [三点实验记录](../results/three_point_stability/NOTES.md)
+## 三点模型中原点的稳定性
 
-## 报告中回答的问题
+论文第 3.1 节研究了等权两点数据 $\{-1,1\}$ 上原点的失稳。本实验在原点加入等权分量，检验原点在去噪后期能否重新稳定。随着 $\theta$ 增大，三点模型的原点在 **0.808876** 时失稳，在 **0.885393** 时恢复局部稳定。在 $\theta=0.95$ 时，势能在 $x\approx-0.992262,\ 0,\ +0.992262$ 处同时具有局部极小值。数据方差同为 $2/3$ 的两点对照在扫描区间 $0.02\leq\theta\leq0.98$ 内只失稳一次。[结果与势能图](../results/three_point_stability/NOTES.md) · [数值分析 Notebook](three_point_stability.ipynb) · [论文第 3.1 节](https://proceedings.neurips.cc/paper_files/paper/2023/file/d0da30e312b75a3fffd9e9191f8bc1b0-Paper-Conference.pdf#page=4)
 
-**原论文结果。** 两组共用作者的 CIFAR-10 EMA 权重、起点 500、10 步确定性 DDIM 和同一批基础噪声。论文普通组 FID 为 17.98，GLS 组为 15.98，普通减 GLS 为 2.00。写出你实际得到的两个 FID、差值及与参考值的偏差。预览图用于展示样本。这个实验使用一个采样种子，FID 的差值反映这一次运行的效果。[论文附录表 4](https://papers.nips.cc/paper_files/paper/2023/file/d0da30e312b75a3fffd9e9191f8bc1b0-Supplemental-Conference.pdf#page=17)
+## 复现实验
 
-**新现象。** 原文一维实验使用等权的 −1 和 +1。在原点加入一个等权数据点后，三点仍然左右对称，中心附近的概率分布发生了变化。先检查原点曲率是否随去噪依次为正、负、正，再检查 θ=0.95 时是否同时存在中心势阱与一对侧势阱。用方差同为 2/3 的两点模型检验尺度变化的影响。写明哪些判断得到了数值支持，以及检验覆盖的 θ 区间。这里的“新”指本文的一维实验之外的具体问题。[论文第 3.1 节](https://proceedings.neurips.cc/paper_files/paper/2023/file/d0da30e312b75a3fffd9e9191f8bc1b0-Paper-Conference.pdf#page=4)
-
-## 从新的 fork 重跑
-
-下列命令供新环境使用。从 Git 仓库根目录打开 VS Code 的 PowerShell，使用 Python 3.10。两种内核下面各有一套依赖。
+两个 Notebook 均可直接阅读已保存的结果。重新计算时，在 VS Code 中打开 Git 仓库根目录。下列命令使用 Windows PowerShell 和 Python 3.10，图像采样使用 NVIDIA GPU，三点实验使用 CPU。仓库的 `results/` 保存本次归档，新的运行输出写入与仓库同级的 `复现结果/`。
 
 <details>
-<summary>CPU 内核和三点实验</summary>
+<summary>三点模型的 CPU 环境</summary>
 
 ```powershell
 py -3.10 -m venv .venv
@@ -35,14 +29,14 @@ $cpuPy = '.\.venv\Scripts\python.exe'
 & $cpuPy -m ipykernel install --user --name symmetry-repro --display-name "论文复现 (Python 3.10)"
 ```
 
-打开三点 Notebook 并运行全部单元。它直接计算解析的高斯混合密度，使用 CPU，不消耗随机数。
+在三点模型 Notebook 中选择上面注册的内核，运行全部单元。该实验确定性地计算高斯混合密度及其导数。输出包括 `stability.png`、`curvature.csv` 和 `stability.json`。
 
 </details>
 
 <details>
-<summary>GPU 内核、权重和首次正式 FID 运行</summary>
+<summary>CIFAR-10 的 GPU 环境、模型权重与 FID 计算</summary>
 
-以下版本对应本机验证过的 Windows、NVIDIA CUDA 13.0 构建。[PyTorch 官方安装表](https://pytorch.org/get-started/previous-versions/)
+本次采样使用以下 Windows 环境和支持 CUDA 13.0 的 PyTorch 构建。[PyTorch 官方安装表](https://pytorch.org/get-started/previous-versions/)
 
 ```powershell
 $work = Join-Path (Split-Path -Parent $PWD.Path) '复现结果\cifar10_ddim10_s500'
@@ -54,7 +48,7 @@ $gpuPy = "$work\.venv\Scripts\python.exe"
 & $gpuPy -m ipykernel install --user --name cifar10-ddim500 --display-name "CIFAR-10 DDIM (GPU)"
 ```
 
-生成模型通过 Git LFS 保存在 [results/ddpm_cifar10/checkpoints/checkpoint_16.pth](../results/ddpm_cifar10/checkpoints/checkpoint_16.pth)。从已上传权重的 fork 克隆后，在仓库根目录获取并校验文件。该检查点的 SHA-256 为 `664b249de556b4481a465bdc5ee429c23cc93ffe7b4a39932ca7055b4a50a9fc`。[Git LFS 说明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage)
+CIFAR-10 生成模型的权重由 Git LFS 管理。在仓库根目录执行下列命令即可获取并校验检查点。预期 SHA-256 为 `664b249de556b4481a465bdc5ee429c23cc93ffe7b4a39932ca7055b4a50a9fc`。[项目内模型文件](../results/ddpm_cifar10/checkpoints/checkpoint_16.pth) · [Git LFS 说明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage)
 
 ```powershell
 git lfs install --local
@@ -62,7 +56,7 @@ git lfs pull --include="results/ddpm_cifar10/checkpoints/checkpoint_16.pth"
 Get-FileHash -Algorithm SHA256 '.\results\ddpm_cifar10\checkpoints\checkpoint_16.pth'
 ```
 
-也可以从作者链接下载 `checkpoints_cifar10.zip` 并放入 `$work`，按下方命令解压到兼容的工作目录。作者压缩包的 SHA-256 是 `81ace9fcfcc219bda15953c36e2267c7e18d884af1500c882a2b6add4367358a`。[作者的 CIFAR-10 权重](https://drive.google.com/file/d/102EdTmv3WQIuUAOItr00HF0ax1oz3Xa7/view)
+也可将原作者发布的 `checkpoints_cifar10.zip` 保存至 `$work`，再将其解压到 `$work/weights`。压缩包的 SHA-256 为 `81ace9fcfcc219bda15953c36e2267c7e18d884af1500c882a2b6add4367358a`。[作者的 CIFAR-10 权重](https://drive.google.com/file/d/102EdTmv3WQIuUAOItr00HF0ax1oz3Xa7/view)
 
 ```powershell
 Get-FileHash -Algorithm SHA256 "$work\checkpoints_cifar10.zip"
@@ -70,6 +64,6 @@ Expand-Archive -LiteralPath "$work\checkpoints_cifar10.zip" -DestinationPath "$w
 Test-Path "$work\weights\checkpoints\checkpoint_16.pth"
 ```
 
-权重就绪后，在生图 Notebook 选择 GPU 内核，运行全部单元，先检查每组 16 张预览。第 5 节默认 `RUN_FID = False`。正式评估时改为 `True` 并只运行该节，再运行第 6 节读数。第一次将下载 CIFAR-10 以及 FID Inception 权重。真实参考使用训练集 50,000 张，普通和 GLS 各生成 50,000 张。拟合种子为 43，正式采样种子为 42。训练集使用 TorchVision 的固定顺序读取。
+在图像生成 Notebook 中选择 GPU 内核，依次执行第 1–4 节可生成两组各 16 张的配对预览。第 5 节的 `RUN_FID` 默认为 `False`。复算完整 FID 时设为 `True`，运行第 5 节，再运行第 6 节读取对照表。首次执行会分别下载 CIFAR-10 数据和 FID Inception 权重。仅查看已有结果时，可以独立运行第 6 节。
 
 </details>

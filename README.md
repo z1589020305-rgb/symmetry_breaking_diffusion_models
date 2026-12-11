@@ -1,10 +1,22 @@
 # Spontaneous Symmetry Breaking in Generative Diffusion Models
 
-This repository is the official implementation of the NeurIPS 2023 paper [Spontaneous Symmetry Breaking in Generative Diffusion Models](https://arxiv.org/abs/2305.19693).  For a detailed video explanation, see our [video paper presentation](https://www.youtube.com/watch?v=IG0NNE9bpWU).
+本项目基于 Gabriel Raya 和 Luca Ambrogioni 在 NeurIPS 2023 发表的论文及其公开实现，包含一项 CIFAR-10 图像生成复现和一项一维扩散模型拓展实验。[论文](https://arxiv.org/abs/2305.19693v3) · [原作者代码](https://github.com/gabrielraya/symmetry_breaking_diffusion_models)
 
-本 fork 的 CIFAR-10 生图实验用 10 步 DDIM 从起点 500 比较普通初始化与 GLS。[实验笔记、FID 与预览图](results/ddpm_cifar10/ddim10_s500/NOTES.md) · [可复跑的 Notebook](coursework/cifar10_ddim10_s500.ipynb)
+## 实验结果
 
-课程拓展实验在一维两点数据中加入中心点，考察原点失稳后能否恢复局部稳定。[三点模型的结果与势能图](results/three_point_stability/NOTES.md) · [两项实验的运行说明](coursework/README.md)
+| 实验 | 主要结果 | 材料 |
+|---|---|---|
+| CIFAR-10 上的高斯晚初始化（GLS） | 从同一起点 500 运行 10 步 DDIM，普通初始化的 FID 为 17.8862，GLS 为 16.2674。论文在该设置下分别报告 17.98 和 15.98。 | [实验记录与样本图](results/ddpm_cifar10/ddim10_s500/NOTES.md) · [Notebook](coursework/cifar10_ddim10_s500.ipynb) |
+| 对称三点模型中原点的局部稳定性 | 在两点之间加入一个等权中心点后，原点在 θ≈0.808876 时失稳，在 θ≈0.885393 时恢复稳定。θ=0.95 时，中心势阱与两侧势阱共存。 | [实验记录与势能图](results/three_point_stability/NOTES.md) · [Notebook](coursework/three_point_stability.ipynb) |
+
+复现实验所需的环境、模型权重和运行步骤见[复现指南](coursework/README.md)。
+
+## 原论文与官方实现
+
+以下内容来自原作者，介绍论文提出的方法、训练流程和基准结果。[作者的视频讲解](https://www.youtube.com/watch?v=IG0NNE9bpWU)
+
+<details>
+<summary>展开原作者的英文项目说明</summary>
 
 ---
 
@@ -178,3 +190,5 @@ Please consider citing our paper if you find the code helpful for your research.
     journal={arXiv preprint arxiv:2305.19693}  
 }
 ```
+
+</details>
