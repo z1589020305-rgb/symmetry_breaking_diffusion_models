@@ -54,12 +54,18 @@ $gpuPy = "$work\.venv\Scripts\python.exe"
 & $gpuPy -m ipykernel install --user --name cifar10-ddim500 --display-name "CIFAR-10 DDIM (GPU)"
 ```
 
-CIFAR-10 生成模型的权重由 Git LFS 管理。在仓库根目录执行下列命令即可获取并校验检查点。预期 SHA-256 为 `664b249de556b4481a465bdc5ee429c23cc93ffe7b4a39932ca7055b4a50a9fc`。[项目内模型文件](../results/ddpm_cifar10/checkpoints/checkpoint_16.pth) · [Git LFS 说明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage)
+CIFAR-10 生成模型使用本仓库 Release 中的 `checkpoint_16.pth`。以下 PowerShell 命令在仓库根目录执行，校验 SHA-256 后将文件放入 Notebook 读取的位置。[下载模型权重（572 MB）](https://github.com/z1589020305-rgb/symmetry_breaking_diffusion_models/releases/download/cifar10-weights-v1/checkpoint_16.pth)
 
 ```powershell
-git lfs install --local
-git lfs pull --include="results/ddpm_cifar10/checkpoints/checkpoint_16.pth"
-Get-FileHash -Algorithm SHA256 '.\results\ddpm_cifar10\checkpoints\checkpoint_16.pth'
+$checkpointDir = '.\results\ddpm_cifar10\checkpoints'
+New-Item -ItemType Directory -Force -Path $checkpointDir | Out-Null
+$checkpoint = Join-Path $checkpointDir 'checkpoint_16.pth'
+curl.exe --fail --location --retry 2 --output "$checkpoint.part" 'https://github.com/z1589020305-rgb/symmetry_breaking_diffusion_models/releases/download/cifar10-weights-v1/checkpoint_16.pth'
+if ($LASTEXITCODE -ne 0) { throw '权重下载未完成，请重试。' }
+if ((Get-FileHash -LiteralPath "$checkpoint.part" -Algorithm SHA256).Hash -ne '664b249de556b4481a465bdc5ee429c23cc93ffe7b4a39932ca7055b4a50a9fc') {
+    throw '权重 SHA-256 校验失败，请重新下载。'
+}
+Move-Item -LiteralPath "$checkpoint.part" -Destination $checkpoint -Force
 ```
 
 也可将原作者发布的 `checkpoints_cifar10.zip` 保存至 `$work`，再将其解压到 `$work/weights`。压缩包的 SHA-256 为 `81ace9fcfcc219bda15953c36e2267c7e18d884af1500c882a2b6add4367358a`。[作者的 CIFAR-10 权重](https://drive.google.com/file/d/102EdTmv3WQIuUAOItr00HF0ax1oz3Xa7/view)

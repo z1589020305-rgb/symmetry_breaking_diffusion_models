@@ -28,7 +28,7 @@
 
 ## 方法与复现条件
 
-- **生成模型。** 两组共享原作者的 CIFAR-10 DDPM 检查点，使用训练第 800,001 步的指数移动平均（EMA）权重。文件的 SHA-256 为 `664b249de556b4481a465bdc5ee429c23cc93ffe7b4a39932ca7055b4a50a9fc`。[项目内权重](../checkpoints/checkpoint_16.pth) · [作者发布的权重](https://drive.google.com/file/d/102EdTmv3WQIuUAOItr00HF0ax1oz3Xa7/view)
+- **生成模型。** 两组共享原作者的 CIFAR-10 DDPM 检查点，使用训练第 800,001 步的指数移动平均（EMA）权重。文件的 SHA-256 为 `664b249de556b4481a465bdc5ee429c23cc93ffe7b4a39932ca7055b4a50a9fc`。[本仓库 Release 权重](https://github.com/z1589020305-rgb/symmetry_breaking_diffusion_models/releases/download/cifar10-weights-v1/checkpoint_16.pth) · [作者发布的权重](https://drive.google.com/file/d/102EdTmv3WQIuUAOItr00HF0ax1oz3Xa7/view)
 - **初始化与采样。** 在 CIFAR-10 训练集的 50,000 张图像上拟合 GLS，种子为 43。正式采样时两组均用种子 42，批量为 16。DDIM 取 $\eta=0$，依次使用索引 `[500, 444, 388, 333, 277, 222, 166, 111, 55, 0]`。
 - **FID。** 真实参照为 CIFAR-10 训练集的全部 50,000 张图像。两组生成样本及真实图像均以 RGB 浮点像素输入同一 FID Inception-v3 网络，取 2048 维池化特征。TorchVision 按固定顺序读取训练集。
 - **运行环境。** `torch 2.11.0+cu130`，`torchvision 0.26.0+cu130`。本次采样使用的仓库提交为 `3f08f9a9de492ece2b3b6e00399c2b0b162a9d5f`。

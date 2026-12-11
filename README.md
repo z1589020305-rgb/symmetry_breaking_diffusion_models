@@ -22,7 +22,7 @@
 
 两图使用相同的坐标和色阶，深蓝色表示低势能。随着下方竖线越过共同临界点 θ≈0.786151，中心势阱失稳。金色圆点标出每个时刻的势阱，随后分别沿正方形的 4 个顶点方向和正八边形的 8 个顶点方向向外分开。
 
-复现实验所需的环境、模型权重和运行步骤见[复现指南](coursework/README.md)。
+复现实验所需的环境与运行步骤见[复现指南](coursework/README.md)。CIFAR-10 模型权重可从本仓库的 Release 下载。[下载检查点（572 MB）](https://github.com/z1589020305-rgb/symmetry_breaking_diffusion_models/releases/download/cifar10-weights-v1/checkpoint_16.pth)
 
 ## 原论文与官方实现
 
