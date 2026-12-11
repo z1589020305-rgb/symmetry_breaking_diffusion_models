@@ -33,9 +33,9 @@ $cpuPy = '.\.venv\Scripts\python.exe'
 & $cpuPy -m ipykernel install --user --name symmetry-repro --display-name "论文复现 (Python 3.10)"
 ```
 
-在三点模型 Notebook 中选择上面注册的内核，运行全部单元。该实验确定性地计算高斯混合密度及其导数。输出包括 `stability.png`、`curvature.csv` 和 `stability.json`。
+在三点模型 Notebook 中选择上面注册的内核，运行全部单元。该实验确定性地计算高斯混合密度及其导数。输出包括 `stability.png`、[势能与驻点分岔动图](../results/three_point_stability/stability.gif)、`curvature.csv` 和 `stability.json`。
 
-多边形模型使用同一内核。运行全部单元会生成势能图（PNG、PDF）、各半径的角向势差（CSV）及临界值与驻点（JSON）。
+多边形模型使用同一内核。运行全部单元会生成势能图（PNG、PDF）、[势阱分岔动图](../results/polygon_direction_selection/direction_selection.gif)（GIF）、各半径的角向势差（CSV）及临界值与驻点（JSON）。
 
 </details>
 

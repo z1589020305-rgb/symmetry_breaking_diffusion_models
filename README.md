@@ -10,6 +10,18 @@
 | 对称三点模型中原点的局部稳定性 | 在两点之间加入一个等权中心点后，原点在 θ≈0.808876 时失稳，在 θ≈0.885393 时恢复稳定。θ=0.95 时，中心势阱与两侧势阱共存。 | [实验记录与势能图](results/three_point_stability/NOTES.md) · [Notebook](coursework/three_point_stability.ipynb) |
 | 二维多边形模型的稳定方向 | 正方形和正八边形的原点均在 θ≈0.786151 时失稳。θ=0.92 时，两组分别有 4 个和 8 个势阱，近原点角向势差的拟合幂次分别为 3.97 和 7.97。 | [实验记录与方向分布图](results/polygon_direction_selection/NOTES.md) · [Notebook](coursework/polygon_direction_selection.ipynb) |
 
+### 三点模型中重新出现的中心势阱
+
+![三点模型的势能曲线与驻点分岔图同步变化，显示中心势阱的失稳和恢复。](results/three_point_stability/stability.gif)
+
+沿右图中原点所在的水平线观察。θ 越过 0.808876 后，实线变为虚线，原点由势阱变为势垒。θ 越过 0.885393 后，这条线重新变实。此时左图的中心圆点重新出现，两侧的势阱也继续存在。
+
+### 正方形与正八边形的势阱分岔
+
+![上方并排展示正方形和正八边形的二维势能，下方竖线标出当前去噪参数和两组势阱半径。](results/polygon_direction_selection/direction_selection.gif)
+
+两图使用相同的坐标和色阶，深蓝色表示低势能。随着下方竖线越过共同临界点 θ≈0.786151，中心势阱失稳。金色圆点标出每个时刻的势阱，随后分别沿正方形的 4 个顶点方向和正八边形的 8 个顶点方向向外分开。
+
 复现实验所需的环境、模型权重和运行步骤见[复现指南](coursework/README.md)。
 
 ## 原论文与官方实现
