@@ -2,6 +2,9 @@
 
 This repository is the official implementation of the NeurIPS 2023 paper [Spontaneous Symmetry Breaking in Generative Diffusion Models](https://arxiv.org/abs/2305.19693).  For a detailed video explanation, see our [video paper presentation](https://www.youtube.com/watch?v=IG0NNE9bpWU).
 
+本 fork 的 CIFAR-10 生图实验用 10 步 DDIM 从起点 500 比较普通初始化与 GLS。[实验笔记、FID 与预览图](results/ddpm_cifar10/ddim10_s500/NOTES.md) · [可复跑的 Notebook](coursework/cifar10_ddim10_s500.ipynb)
+
+课程拓展实验在一维两点数据中加入中心点，考察原点失稳后能否恢复局部稳定。[三点模型的结果与势能图](results/three_point_stability/NOTES.md) · [两项实验的运行说明](coursework/README.md)
 
 ---
 

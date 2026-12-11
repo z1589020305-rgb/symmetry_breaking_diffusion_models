@@ -1,0 +1,33 @@
+{
+  "dataset": "CIFAR10",
+  "real_split": "train",
+  "n_real": 50000,
+  "n_generated_per_group": 50000,
+  "sampler": "DDIM",
+  "eta": 0,
+  "timesteps": [
+    500,
+    444,
+    388,
+    333,
+    277,
+    222,
+    166,
+    111,
+    55,
+    0
+  ],
+  "batch_size": 16,
+  "gls_fit_seed": 43,
+  "sampling_seed": 42,
+  "source_commit": "3f08f9a9de492ece2b3b6e00399c2b0b162a9d5f",
+  "checkpoint_step": 800001,
+  "checkpoint_sha256": "664b249de556b4481a465bdc5ee429c23cc93ffe7b4a39932ca7055b4a50a9fc",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "fid": {
+    "plain": 17.886246883014564,
+    "gls": 16.267380658732236
+  },
+  "plain_minus_gls": 1.6188662242823284
+}
