@@ -15,12 +15,16 @@ Raya 和 Ambrogioni 提出高斯晚初始化（Gaussian late start，GLS），�
 
 论文第 3.1 节研究了等权两点数据 $\{-1,1\}$ 上原点的失稳。本实验在原点加入等权分量，检验原点在去噪后期能否重新稳定。随着 $\theta$ 增大，三点模型的原点在 **0.808876** 时失稳，在 **0.885393** 时恢复局部稳定。在 $\theta=0.95$ 时，势能在 $x\approx-0.992262,\ 0,\ +0.992262$ 处同时具有局部极小值。数据方差同为 $2/3$ 的两点对照在扫描区间 $0.02\leq\theta\leq0.98$ 内只失稳一次。[结果与势能图](../results/three_point_stability/NOTES.md) · [数值分析 Notebook](three_point_stability.ipynb) · [论文第 3.1 节](https://proceedings.neurips.cc/paper_files/paper/2023/file/d0da30e312b75a3fffd9e9191f8bc1b0-Paper-Conference.pdf#page=4)
 
+## 二维多边形模型的稳定方向
+
+正方形和正八边形的等权顶点都位于单位圆上，两个模型具有相同的协方差。在两组原点的数值曲率同时于 θ≈0.786151 变号后，θ=0.82 和 θ=0.92 两个截面上分别出现 4 个和 8 个势阱。沿同一小圆周测得的角向势差随半径增长的拟合幂次为 3.97 和 7.97。旋转数据后，两组稳定方向均跟随顶点旋转。[实验记录与图](../results/polygon_direction_selection/NOTES.md) · [数值分析 Notebook](polygon_direction_selection.ipynb)
+
 ## 复现实验
 
-两个 Notebook 均可直接阅读已保存的结果。重新计算时，在 VS Code 中打开 Git 仓库根目录。下列命令使用 Windows PowerShell 和 Python 3.10，图像采样使用 NVIDIA GPU，三点实验使用 CPU。仓库的 `results/` 保存本次归档，新的运行输出写入与仓库同级的 `复现结果/`。
+三个 Notebook 均可直接阅读已保存的结果。重新计算时，在 VS Code 中打开 Git 仓库根目录。下列命令使用 Windows PowerShell 和 Python 3.10，图像采样使用 NVIDIA GPU，三点与多边形实验共用 CPU 环境。仓库的 `results/` 保存本次归档，新的运行输出写入与仓库同级的 `复现结果/`。
 
 <details>
-<summary>三点模型的 CPU 环境</summary>
+<summary>三点模型和多边形模型的 CPU 环境</summary>
 
 ```powershell
 py -3.10 -m venv .venv
@@ -30,6 +34,8 @@ $cpuPy = '.\.venv\Scripts\python.exe'
 ```
 
 在三点模型 Notebook 中选择上面注册的内核，运行全部单元。该实验确定性地计算高斯混合密度及其导数。输出包括 `stability.png`、`curvature.csv` 和 `stability.json`。
+
+多边形模型使用同一内核。运行全部单元会生成势能图（PNG、PDF）、各半径的角向势差（CSV）及临界值与驻点（JSON）。
 
 </details>
 

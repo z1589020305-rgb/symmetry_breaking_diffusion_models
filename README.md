@@ -1,6 +1,6 @@
 # Spontaneous Symmetry Breaking in Generative Diffusion Models
 
-本项目基于 Gabriel Raya 和 Luca Ambrogioni 在 NeurIPS 2023 发表的论文及其公开实现，包含一项 CIFAR-10 图像生成复现和一项一维扩散模型拓展实验。[论文](https://arxiv.org/abs/2305.19693v3) · [原作者代码](https://github.com/gabrielraya/symmetry_breaking_diffusion_models)
+本项目基于 Gabriel Raya 和 Luca Ambrogioni 在 NeurIPS 2023 发表的论文及其公开实现，包含一项 CIFAR-10 图像生成复现和两项对称性破缺拓展实验。[论文](https://arxiv.org/abs/2305.19693v3) · [原作者代码](https://github.com/gabrielraya/symmetry_breaking_diffusion_models)
 
 ## 实验结果
 
@@ -8,6 +8,7 @@
 |---|---|---|
 | CIFAR-10 上的高斯晚初始化（GLS） | 从同一起点 500 运行 10 步 DDIM，普通初始化的 FID 为 17.8862，GLS 为 16.2674。论文在该设置下分别报告 17.98 和 15.98。 | [实验记录与样本图](results/ddpm_cifar10/ddim10_s500/NOTES.md) · [Notebook](coursework/cifar10_ddim10_s500.ipynb) |
 | 对称三点模型中原点的局部稳定性 | 在两点之间加入一个等权中心点后，原点在 θ≈0.808876 时失稳，在 θ≈0.885393 时恢复稳定。θ=0.95 时，中心势阱与两侧势阱共存。 | [实验记录与势能图](results/three_point_stability/NOTES.md) · [Notebook](coursework/three_point_stability.ipynb) |
+| 二维多边形模型的稳定方向 | 正方形和正八边形的原点均在 θ≈0.786151 时失稳。θ=0.92 时，两组分别有 4 个和 8 个势阱，近原点角向势差的拟合幂次分别为 3.97 和 7.97。 | [实验记录与方向分布图](results/polygon_direction_selection/NOTES.md) · [Notebook](coursework/polygon_direction_selection.ipynb) |
 
 复现实验所需的环境、模型权重和运行步骤见[复现指南](coursework/README.md)。
 
